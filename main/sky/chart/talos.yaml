@@ -1053,6 +1053,10 @@ sky-player-state:
         secretKeyRef:
           name: scylla-credentials
           key: db-pfx-password
+    # task rates: price drift against the stored counts, chest costs subtracted at read time, rare pool evidence gate
+    # (TaskRateOptions.FullValueRates in SkyPlayerState)
+    - name: TASKS__FULL_VALUE_RATES
+      value: "true"
   livenessProbe:
     initialDelaySeconds: 15
   readinessProbe:
