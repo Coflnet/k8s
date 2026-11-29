@@ -74,6 +74,8 @@ spec:
             value: {{ .Values.aiFinderRareShrink | default "Fixed" | quote }}
           - name: AI_FINDER__RARE_COST_CAP
             value: {{ .Values.aiFinderRareCostCap | default false | quote }}
+          - name: AI_FINDER__COLUMN_COST_GUARD
+            value: {{ .Values.aiFinderColumnCostGuard | default false | quote }}
           {{- if and .Values.pki.enabled .Values.pki.applicationEnabled }}
           {{- range $name, $value := .Values.pki.env }}
           - name: {{ $name }}

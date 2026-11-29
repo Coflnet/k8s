@@ -15,6 +15,8 @@ aiFinderRareLinkRunes: true
 aiFinderRareShrink: "Empirical"
 # Caps a rare modifier's premium at its current cost plus an allowance; nothing is valued before the first cost snapshot (AI_FINDER__RARE_COST_CAP)
 aiFinderRareCostCap: true
+# Takes enchantment levels' credit above their cost (x4 + 10M) out of flags only; the estimate is unchanged (AI_FINDER__COLUMN_COST_GUARD)
+aiFinderColumnCostGuard: true
 replicaCount: 3
 
 strategy: RollingUpdate
