@@ -10,7 +10,15 @@ DEFAULT_LIMIT = '100m'
 EU = 'talos-eu-hcloud'
 # Deployments approved to differ from the default. Each restarts when its limit changes.
 RAISED_EU = {
+    'sky-api-redis-upgrade',
+    'sky-auctions-redis-upgrade',
+    'sky-bfcs-redis-shared',
+    'sky-commands-redis-upgrade',
     'sky-mc-connect-redis-upgrade',
+    'sky-player-name-redis-upgrade',
+    'sky-player-state-redis-upgrade',
+    'sky-profiles-redis-upgrade',
+    'sky-proxy-redis-upgrade',
 }
 
 

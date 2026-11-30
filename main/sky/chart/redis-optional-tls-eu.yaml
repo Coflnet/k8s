@@ -43,4 +43,12 @@ global:
     # At 100m a reloader health check can exceed its 5 s timeout on a slower node
     # (ane-redis outage, 2026-11-30). Changing a value restarts that Redis.
     reloaderCpuLimits:
+      sky-api-redis: 500m
+      sky-auctions-redis: 500m
+      sky-bfcs-redis-shared: 500m
+      sky-commands-redis: 500m
       sky-mc-connect-redis: 500m
+      sky-player-name-redis: 500m
+      sky-player-state-redis: 500m
+      sky-profiles-redis: 500m
+      sky-proxy-redis: 500m
