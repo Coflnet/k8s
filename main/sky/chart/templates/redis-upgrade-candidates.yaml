@@ -124,7 +124,7 @@ spec:
         {{- include "coflnet.redisOptionalTls.mount" . | nindent 8 }}
         {{- end }}
       {{- if $tls }}
-      {{- include "coflnet.redisOptionalTls.reloader" (dict "serverName" (printf "%s.%s.svc.cluster.local" $name $.Release.Namespace)) | nindent 6 }}
+      {{- include "coflnet.redisOptionalTls.reloader" (dict "cpuLimit" (get ($tlsConfig.reloaderCpuLimits | default dict) $name) "serverName" (printf "%s.%s.svc.cluster.local" $name $.Release.Namespace)) | nindent 6 }}
       {{- end }}
       volumes:
       {{- if $tls }}

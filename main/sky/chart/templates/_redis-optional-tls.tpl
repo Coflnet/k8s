@@ -71,7 +71,7 @@
     failureThreshold: 3
   resources:
     requests: {cpu: 5m, memory: 16Mi}
-    limits: {cpu: 100m, memory: 32Mi}
+    limits: {cpu: {{ .cpuLimit | default "100m" }}, memory: 32Mi}
   volumeMounts:
   {{- include "coflnet.redisOptionalTls.mount" . | nindent 2 }}
   - name: redis-tls-reloader

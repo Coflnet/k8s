@@ -71,7 +71,7 @@ spec:
         volumeMounts:
         - {name: data, mountPath: /data}
         {{- include "coflnet.redisOptionalTls.mount" . | nindent 8 }}
-      {{- include "coflnet.redisOptionalTls.reloader" (dict "serverName" (printf "%s.%s.svc.cluster.local" $name .Release.Namespace)) | nindent 6 }}
+      {{- include "coflnet.redisOptionalTls.reloader" (dict "cpuLimit" (get ($config.reloaderCpuLimits | default dict) $name) "serverName" (printf "%s.%s.svc.cluster.local" $name .Release.Namespace)) | nindent 6 }}
       volumes:
       - name: data
         emptyDir: {}
