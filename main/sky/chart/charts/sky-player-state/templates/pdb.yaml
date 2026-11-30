@@ -1,0 +1,17 @@
+{{ if .Values.enabled }}
+# Drains evict one pod at a time. With OrderedReady, a second evicted pod cannot
+# start until the first is ready, so the remaining pod would take every partition.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Chart.Name }}
+spec:
+  maxUnavailable: 1
+  # An already unready pod must never make a node drain wait forever.
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+{{ end }}
