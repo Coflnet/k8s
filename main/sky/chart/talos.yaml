@@ -917,6 +917,7 @@ sky-items:
 
 sky-mayor:
   enabled: true
+  networkPolicyOptIn: true
   serviceMonitor:
     enabled: false
   envVars:
@@ -1017,6 +1018,7 @@ sky-mod-commands:
 
 sky-player-name:
   enabled: true
+  networkPolicyOptIn: true
   # Reads DBConnection from OpenBao kv/sky/sky-player-name.
   envVars: []
   resources:
