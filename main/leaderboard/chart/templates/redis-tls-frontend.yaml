@@ -128,7 +128,9 @@ spec:
   podSelector: {matchLabels: {app: redis-tls-frontend}}
   policyTypes: [Ingress, Egress]
   ingress:
-  - from: [{podSelector: {}}]
+  - from:
+    - podSelector: {matchLabels: {app: leaderboard}}
+    - podSelector: {matchLabels: {app.kubernetes.io/component: cilium-endpointslice-healer}}
     ports: [{protocol: TCP, port: 6380}]
   egress:
   - to:
