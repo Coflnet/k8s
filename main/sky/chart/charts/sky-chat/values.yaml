@@ -5,7 +5,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skychat
-  tag: fac5107114c1719bde98b61d003f27b2be2d1fed@sha256:33223eb6544c5202cc4f4af19c9ca9117b0c0f072b975d5a6aee87e11c4d3233
+  tag: 14c19f13e63c750dd729c4c94263e9cf1aa14040@sha256:04d4548a6db8c5aff253c5b219b1b92a4b9a3d0199daff4c605254225fa39acc
   pullPolicy: IfNotPresent
 
 ports:
