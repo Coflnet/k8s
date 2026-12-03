@@ -2,6 +2,7 @@
 # Deployed to both eu-cluster and talos-eu-hcloud via Fleet.
 
 replicaCount: 1
+networkPolicyOptIn: false
 
 strategy: RollingUpdate
 image:

@@ -742,6 +742,7 @@ sky-controller:
 
 sky-crafts:
   enabled: true
+  networkPolicyOptIn: true
   serviceMonitor:
     enabled: false
   resources:
@@ -1111,6 +1112,7 @@ sky-proxy:
 
 sky-referral:
   enabled: true
+  networkPolicyOptIn: true
   serviceMonitor:
     enabled: false
   envVars:
@@ -1128,6 +1130,7 @@ sky-referral:
 sky-settings:
   openbaoOnly: true
   enabled: true
+  networkPolicyOptIn: true
   serviceMonitor:
     enabled: true
   # NOTE: Uses scylla-pfx, scylla-credentials, scylla-config for ScyllaDB mTLS.

@@ -23,6 +23,9 @@ spec:
       labels:
         app: {{ .Chart.Name }}
         security.coflnet.com/k8s-api-access: "false"
+        {{- if .Values.networkPolicyOptIn }}
+        security.coflnet.com/egress-policy: sky-settings-v1
+        {{- end }}
       annotations:
         {{ toYaml .Values.global.podAnnotations | nindent 8 }}
         {{- if and .Values.pki.enabled .Values.pki.applicationEnabled }}

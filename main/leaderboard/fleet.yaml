@@ -23,6 +23,7 @@ targetCustomizations:
         - ./chart/valkey-handoff-eu.yaml
         - ./chart/pki-eu.yaml
       values:
+        networkPolicyOptIn: true
         openbao:
           addr: "https://openbao.openbao.svc:8200"
           caCert: true

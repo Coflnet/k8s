@@ -1,4 +1,5 @@
 enabled: true
+networkPolicyOptIn: false
 replicaCount: 1
 
 strategy: RollingUpdate

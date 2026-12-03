@@ -17,6 +17,9 @@ spec:
       labels:
         app: {{ .Chart.Name }}
         security.coflnet.com/k8s-api-access: "false"
+        {{- if .Values.networkPolicyOptIn }}
+        security.coflnet.com/egress-policy: leaderboard-v1
+        {{- end }}
     spec:
       serviceAccountName: {{ .Chart.Name }}
       {{- if .Values.openbao.tokenAudience }}
