@@ -898,6 +898,7 @@ sky-indexer:
 
 sky-items:
   enabled: true
+  networkPolicyOptIn: true
   rollout:
     enabled: true
   # Required by the rollout's error analysis - the candidate's 5xx ratio is read

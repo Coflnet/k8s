@@ -1,4 +1,5 @@
 enabled: true
+networkPolicyOptIn: false
 # Steady state is a single instance: sky-items collides on DB writes and runs
 # slower with 2 concurrent instances. During a version rollout it runs 2 for the
 # length of the analysis window (~3 min, see canary below) so the candidate takes
