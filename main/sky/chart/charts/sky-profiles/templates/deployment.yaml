@@ -17,6 +17,9 @@ spec:
     metadata:
       labels:
         app: {{ .Chart.Name }}
+        {{- if .Values.networkPolicyOptIn }}
+        security.coflnet.com/egress-policy: sky-profiles-v1
+        {{- end }}
         security.coflnet.com/k8s-api-access: "false"
       annotations:
         {{ toYaml .Values.global.podAnnotations | nindent 8 }}

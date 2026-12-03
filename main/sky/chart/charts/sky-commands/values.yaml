@@ -10,6 +10,7 @@ nameOverride: ""
 fullnameOverride: ""
 
 imgproxy:
+  networkPolicyOptIn: false
   replicaCount: 1
 
 ports:

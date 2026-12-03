@@ -15,6 +15,9 @@ spec:
       labels:
         app: {{ .Chart.Name }}-imgproxy
         security.coflnet.com/k8s-api-access: "false"
+        {{- if .Values.imgproxy.networkPolicyOptIn }}
+        security.coflnet.com/egress-policy: sky-commands-imgproxy-v1
+        {{- end }}
     spec:
       automountServiceAccountToken: false
       serviceAccountName: {{ .Chart.Name }}

@@ -714,6 +714,8 @@ sky-chat:
     initialDelaySeconds: 90
 
 sky-commands:
+  imgproxy:
+    networkPolicyOptIn: true
   enabled: true
   # Two replicas on different nodes; a rollout keeps both serving until its new pod is ready.
   replicaCount: 2
@@ -1067,6 +1069,7 @@ sky-player-state:
     initialDelaySeconds: 10
 
 sky-profiles:
+  networkPolicyOptIn: true
   openbaoOnly: true
   enabled: true
   serviceMonitor:
@@ -1281,6 +1284,7 @@ sky-updater:
 
 # Web frontends — only needed on eu-cluster; keep disabled on talos.
 crafatar:
+  networkPolicyOptIn: true
   resources:
     # 7d max working set 2080Mi (2026-10-25, node heap grows over days); limit = 1.9x.
     limits:
