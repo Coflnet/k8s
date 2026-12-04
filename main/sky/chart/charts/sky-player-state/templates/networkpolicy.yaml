@@ -17,7 +17,9 @@ spec:
     # diagnostics gateway and the Prometheus scrape. Kubelet probes come from
     # the pod's own node and need no rule.
     - from:
+        {{- if not .Values.workloadScopedIngress }}
         - podSelector: {}
+        {{- end }}
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: skyblock-bz

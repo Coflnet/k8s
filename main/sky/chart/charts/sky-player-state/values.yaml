@@ -1,5 +1,6 @@
 enabled: true
 replicaCount: 3
+workloadScopedIngress: false
 
 strategy: RollingUpdate
 

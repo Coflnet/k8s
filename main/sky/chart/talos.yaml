@@ -1035,6 +1035,7 @@ sky-player-name:
     initialDelaySeconds: 90
 
 sky-player-state:
+  workloadScopedIngress: true
   openbaoOnly: true
   enabled: true
   # NOTE: Requires scylla-pfx k8s Secret to exist in the sky namespace on talos
