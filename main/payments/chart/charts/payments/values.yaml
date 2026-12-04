@@ -309,6 +309,8 @@ payments:
         value: "true"
       - name: SUBSCRIPTIONS__PAYPAL_ENABLED
         value: "true"
+      - name: SUBSCRIPTIONS__DIRECT_TRIAL_ENABLED
+        value: "true"
 
     volumes:
       - name: redpanda
