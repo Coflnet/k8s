@@ -24,7 +24,7 @@ serviceMonitor:
 
 image:
   repository: muehlhansfl/skyitems
-  tag: cbb4becc0333c66bf83193edfe0dddab21fa4d7d@sha256:8d50d2fa2af859b1936017fc8b4567d60b6374aa2dc493a385135b9f81fbd3d8
+  tag: 493c2c6a4d3b5656fb75eea405dabad5722a9c11@sha256:9b1777645d293148efa02ac9b6a2b981328739bd9c97daf58febfae93f43da14
   pullPolicy: IfNotPresent
 
 ports:
