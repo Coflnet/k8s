@@ -1038,6 +1038,15 @@ sky-player-state:
   workloadScopedIngress: true
   openbaoOnly: true
   enabled: true
+  # 2026-12-05: sky-player-state-0 was OOMKilled at the 2Gi limit (2026-12-04 23:23 UTC). 7d working
+  # set: peak 1985 MiB (1m step), median 1651-1664 MiB per pod. Limit 2816Mi (+42% over peak),
+  # request 1600Mi (below the median; was 900Mi).
+  resources:
+    requests:
+      cpu: 300m
+      memory: 1600Mi
+    limits:
+      memory: 2816Mi
   # NOTE: Requires scylla-pfx k8s Secret to exist in the sky namespace on talos
   # for ScyllaDB mTLS (mounted directly by deployment template).
   # Also requires scylla-credentials Secret and scylla-config ConfigMap.
@@ -1302,6 +1311,10 @@ crafatar:
       value: "false"
 hypixel-react:
   enabled: true
+  # 2026-12-05: pods were evicted at the 512Mi next-server limit (4 evictions in 3 days). The seeded
+  # build output alone measured 495 MiB on a 2h-old pod; older pods sat at 507 MiB (kubelet stats).
+  # 2Gi leaves room for ISR pages; nodes have >150 GiB free ephemeral storage.
+  nextServerSizeLimit: 2Gi
   envVars:
     - name: COMMAND_ENDPOINT
       value: "http://sky-commands:8008/command"
