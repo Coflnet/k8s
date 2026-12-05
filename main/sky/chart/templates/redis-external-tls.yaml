@@ -30,6 +30,8 @@ spec:
         metadata:
           labels:
             app: {{ $name }}-tls-renewal
+            # Talks only to Redis (CONFIG SET over 6379/6380); no ServiceAccount token, no API access.
+            security.coflnet.com/k8s-api-access: "false"
         spec:
           restartPolicy: Never
           automountServiceAccountToken: false

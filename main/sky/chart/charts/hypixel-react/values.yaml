@@ -24,6 +24,8 @@ resources:
 # The image is distroless/nonroot. Next writes ISR output into .next/server/app and its fetch cache
 # into .next/cache; both are emptyDirs (server is seeded from the image by an init container).
 readOnlyRootFilesystem: true
+# sizeLimit of the next-server emptyDir: the seeded build output plus ISR pages written at runtime.
+nextServerSizeLimit: 512Mi
 
 pdb:
   enabled: true

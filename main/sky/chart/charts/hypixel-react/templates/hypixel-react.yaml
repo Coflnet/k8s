@@ -30,7 +30,8 @@ spec:
       {{- if .Values.readOnlyRootFilesystem }}
       initContainers:
         # Next writes ISR output in place into .next/server/app/*.html|rsc|meta, so .next/server must be
-        # writable but keep the build output: copy it (about 25 MB) into an emptyDir before start.
+        # writable but keep the build output: copy it into an emptyDir (next-server, sized by
+        # nextServerSizeLimit) before start.
         # The image is distroless (no shell); /nodejs/bin/node is its entrypoint.
         - name: seed-next-server
           image: {{ .Values.image.repository }}:{{ .Values.image.tag  }}
@@ -103,7 +104,7 @@ spec:
       volumes:
         - name: next-server
           emptyDir:
-            sizeLimit: 512Mi
+            sizeLimit: {{ .Values.nextServerSizeLimit | default "512Mi" }}
         - name: next-cache
           emptyDir:
             sizeLimit: 256Mi

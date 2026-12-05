@@ -76,6 +76,14 @@ class ExternalRedisTLS(unittest.TestCase):
         self.assertEqual(self.active['Deployment', EVENT_BROKER]['spec']['template'],
                          self.previous['Deployment', EVENT_BROKER]['spec']['template'])
 
+    def test_workers_declare_no_kubernetes_api_access(self):
+        # Kyverno workload-api-access-contract-pods-cel flags pods without this label.
+        for name in ALL_EXTERNAL:
+            template = self.active['CronJob', name + '-tls-renewal']['spec']['jobTemplate']['spec']['template']
+            with self.subTest(job=name):
+                self.assertEqual(template['metadata']['labels']['security.coflnet.com/k8s-api-access'], 'false')
+                self.assertFalse(template['spec']['automountServiceAccountToken'])
+
 
 if __name__ == '__main__':
     unittest.main()
