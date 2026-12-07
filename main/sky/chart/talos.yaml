@@ -1073,6 +1073,9 @@ sky-player-state:
     # (TaskRateOptions.FullValueRates in SkyPlayerState)
     - name: TASKS__FULL_VALUE_RATES
       value: "true"
+    # minion advisor: load item skill exp from api.hypixel.net (needs the fleet egress rule for api.hypixel.net)
+    - name: MINION_ITEM_EXP
+      value: "true"
   livenessProbe:
     initialDelaySeconds: 15
   readinessProbe:
