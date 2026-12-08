@@ -5,7 +5,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skyupdater
-  tag: 077c4b06fd6da130f086654dcf9ac4c212bda9ff@sha256:4da886f1d0535eb01679027614d4df087a1a5cc5b8eefe1e79659396d2bb61ad
+  tag: 1bd56795195f62736d87f6554d9c266e3da4a079@sha256:781bfce130bc621dc86cb5685b00c9498a802aaef3e804ed28bca1d7d825a25f
   pullPolicy: IfNotPresent
 
 ports:
