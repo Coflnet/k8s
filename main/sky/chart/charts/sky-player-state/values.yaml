@@ -18,7 +18,7 @@ pki:
 
 image:
   repository: muehlhansfl/skyplayerstate
-  tag: 4f8ddd5591878c5f993472a3588128c081f74b02@sha256:e3f88b54071b2d537a3b663cf230d118fb63758d7aa625f30f2d9cd69c5e0fab
+  tag: 62bfa860ced559c56ccd11030b65a3ca92886612@sha256:dbb851d0e116998755f38fd45f8fc00f3be3b9ad4ab8c43111b4f7dfd984ee37
   pullPolicy: IfNotPresent
 
 ports:
