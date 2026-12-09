@@ -1076,6 +1076,13 @@ sky-player-state:
     # minion advisor: load item skill exp from api.hypixel.net (needs the fleet egress rule for api.hypixel.net)
     - name: MINION_ITEM_EXP
       value: "true"
+    # write guard (SkyPlayerState StateWriteGuard): the player name on an update is only claimed by the mod.
+    # Enforce: updates without a UserId no longer write to a player a logged in sender claimed.
+    # VerifiedSenders: logged in senders must also have verified the account (asks MCCONNECT_BASE_URL from global envVars).
+    - name: StateWriteGuard__Enforce
+      value: "true"
+    - name: StateWriteGuard__VerifiedSenders
+      value: "true"
   livenessProbe:
     initialDelaySeconds: 15
   readinessProbe:
