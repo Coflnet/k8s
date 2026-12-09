@@ -5,7 +5,7 @@ revisionHistoryLimit: 5
 
 image:
   repository: muehlhansfl/hypixel-react
-  tag: c0c6f5af9d775e11c5898861ef3f42b45f3beedb@sha256:f278fb5494fa1bce97917a991eb30eac3e3571ddebf00d626d7de2cad735d085
+  tag: fa6c88a9cbc3d22271fd948360f2a65d9a316782@sha256:2fe12ca3dc697f6be5f40aab2df153fcecea7355377b8395f15e8c46c2da32ad
   pullPolicy: IfNotPresent
 
 ports:
