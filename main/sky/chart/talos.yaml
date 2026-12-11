@@ -72,6 +72,9 @@
 #
 # ─────────────────────────────────────────────────────────────────────────────
 
+# Publish the tunnel gateway pod addresses for mod login IP verification.
+modLoginGatewayDiscovery: true
+
 global:
   redisUpgrade:
     routes:
@@ -414,6 +417,8 @@ sky-api:
   serviceMonitor:
     enabled: true
   envVars:
+    - name: MOD_LOGIN_CLOUDFLARE_GATEWAY_DNS
+      value: "sky-mod-login-gateway.envoy-gateway-system.svc.cluster.local."
     - name: DESCRIPTION_SETTINGS_TIMEOUT_MS
       value: "750"
     - name: DESCRIPTION_ACCOUNT_TIMEOUT_MS
@@ -981,6 +986,8 @@ sky-mod-commands:
   serviceMonitor:
     enabled: true
   envVars:
+    - name: MOD_LOGIN_CLOUDFLARE_GATEWAY_DNS
+      value: "sky-mod-login-gateway.envoy-gateway-system.svc.cluster.local."
     # HypixelContext is also constructed directly by UserService and therefore
     # reads this OS environment variable instead of IConfiguration/OpenBao.
     - name: DBConnection
