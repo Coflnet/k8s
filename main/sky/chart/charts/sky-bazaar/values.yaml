@@ -32,7 +32,7 @@ serivcePorts:
     port: 8000
     targetPort: 8000
 
-# Start checking immediately; /ready remains the gate for database health.
+# Only route traffic after the ledger has caught up. A slow restore is not a failed process.
 readinessProbe:
   httpGet:
     path: /ready
@@ -41,7 +41,7 @@ readinessProbe:
   periodSeconds: 3
 startupProbe:
   httpGet:
-    path: /ready
+    path: /health/ready
     port: api
   initialDelaySeconds: 0
   periodSeconds: 3
@@ -49,7 +49,7 @@ startupProbe:
   failureThreshold: 300 # Preserve the existing 15-minute startup failure budget.
 livenessProbe:
   httpGet:
-    path: /ready
+    path: /health/ready
     port: api
   initialDelaySeconds: 180
   periodSeconds: 30
