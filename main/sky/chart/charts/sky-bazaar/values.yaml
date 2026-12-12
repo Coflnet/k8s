@@ -15,7 +15,7 @@ rollingUpdate:
   maxUnavailable: 1
 image:
   repository: muehlhansfl/skybazaar
-  tag: 8c36a48be32eb1ba8031bdf5a19dacb45d1bfd2a@sha256:e918fef99400d64c16e2c2ffe06990b81549342b15a1b96caf445262bb9f810f
+  tag: 695299fe89241d47be0b0813d1e4a1fce0ae5d39@sha256:a57855eb8ff4b4224a2b5df7bca5ca45ac815d747c5c5d7ae0c2d8c541881945
   pullPolicy: IfNotPresent
 
 ports:
