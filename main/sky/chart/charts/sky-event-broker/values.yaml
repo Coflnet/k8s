@@ -5,7 +5,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skyeventbroker
-  tag: 5c6fa33033cb375ed2cb8e1daa577b1a265ce6b3@sha256:7b991cba3647968250636cd868893962ca2870808e8e29fed7c9a29486a4ccab
+  tag: 889d36fae3a523ac856c46039ad177b2b7922149@sha256:4e1e6c2afd0f891d9eedec08f57ded7bd4c2bc2a6f39c7801f5d5570631648bd
   pullPolicy: IfNotPresent
 
 ports:
