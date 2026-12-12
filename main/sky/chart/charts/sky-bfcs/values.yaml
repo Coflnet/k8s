@@ -25,7 +25,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skybfcs
-  tag: 6388da79237b9980152fcc8d729e73d0ea62bd0e@sha256:e02a3df1251011983906c8596e6a1f3225464b0aaa473353ee695566c5f0dc5a
+  tag: cc12819771e2e7d97e82b05c8b084ec66c07fa9d@sha256:f101e0c55af55bb8817aba1bcdc89b7afe4d6fd74e1676886196c5ae8fef552d
   pullPolicy: IfNotPresent
 
 ports:
