@@ -132,6 +132,24 @@ networkPolicy:
     - ane
     - discord
     - payment
+  # Single pods allowed to call one payments instance, narrower than a whole
+  # client namespace. Cilium L7 (path) rules are blocked cluster-wide by a
+  # Kyverno guardrail, so the caller restricts its paths in code.
+  paymentClientPods:
+    # Feedback finds and cancels subscriptions for confirmed legal
+    # cancellation declarations (Feedback README).
+    - name: feedback
+      namespace: feedback
+      podLabels:
+        app: feedback
+      targetApp: sky-payments
+    # Tab's API uses its own payments instance; the tab namespace is not an
+    # approved client namespace.
+    - name: tab-api
+      namespace: tab
+      podLabels:
+        app: tab-api
+      targetApp: tab-payments
   externalKafkaCidrs:
     - 195.201.60.99/32
     - 195.201.61.153/32
