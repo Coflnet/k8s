@@ -1,32 +1,13 @@
 {{ if .Values.enabled }}
 {{- if .Values.networkPolicy.cilium.enabled }}
-# Allow the Cilium Gateway (native Envoy) to reach the public callback endpoint.
-#
-# On Talos the cluster ingress is the Cilium-native Gateway API instead of the
-# host-networked nginx DaemonSet. Cilium's Envoy edge proxy tags forwarded
-# traffic with the reserved `ingress` identity, so the backend can be locked
-# down to exactly that source instead of the previous host/remote-node bridge
-# (which had to trust whole nodes because host-networked nginx pods carried no
-# Cilium identity). Kubelet readiness probes still work via Cilium's implicit
-# localhost (`reserved:host`) allow.
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: payments-allow-gateway-public-callback-ingress
-spec:
-  endpointSelector:
-    matchLabels:
-      security.coflnet.com/public-http: "true"
-  ingress:
-    - fromEntities:
-        - cluster
-        - ingress
-        - host
-        - remote-node
-      toPorts:
-        - ports:
-            - { port: "8000", protocol: TCP }
----
+# No cluster-wide ingress allow: callers are admitted explicitly.
+# - Public webhooks: the Envoy public-tunnel proxies, by
+#   payment-callbacks-allow-public-tunnel-gateway and
+#   ane-payments-allow-public-tunnel-gateway (fleet gateway-api).
+# - Internal clients: payments-allow-approved-internal-clients and the
+#   pod-scoped payments-allow-client-* policies (templates/networkpolicy.yaml),
+#   dash-payments-allow-dash-api (dash chart).
+# - Kubelet probes: Cilium's implicit localhost (reserved:host) allow.
 # Cilium equivalent of payments-allow-kube-api-for-labelled-operators-only.
 # Uses the reserved `kube-apiserver` entity so the policy follows the API
 # server endpoints automatically instead of a hardcoded ClusterIP.
