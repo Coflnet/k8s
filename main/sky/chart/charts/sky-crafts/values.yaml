@@ -6,7 +6,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skycrafts
-  tag: ca21cc338999c87f5d31c2f4825e57febcb7f51a@sha256:e2142f758ec49e1e4aeac133f3eaef1a1a993e671f54f6caf33450d57b8a7f23
+  tag: f17ed34d6856103d4aef90fdb355b08901955fd4@sha256:b9240074ead79531ac2d0cf4a901f90713f742d3c33990bdfb5eeaffded4d20b
   pullPolicy: IfNotPresent
 
 ports:
