@@ -1,0 +1,109 @@
+# Copy this fixture into a temporary directory ($rules_dir) with the rendered rules.
+# helm template sky main/sky/chart -f main/sky/chart/eu.yaml --show-only charts/sky-event-broker/templates/alert-rules.yaml \
+#   | yq '.spec' > "$rules_dir/confirmation-alerts.rules.yaml"
+# promtool test rules "$rules_dir/confirmation-alerts.test.yaml"
+rule_files: [confirmation-alerts.rules.yaml]
+tests:
+  - name: Individual retry warnings expire after one hour
+    interval: 1m
+    input_series:
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="other"}'
+        values: '0 1+0x60'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="terms_mismatch"}'
+        values: '0 1+0x60'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="smtp_error"}'
+        values: '0 1+0x60'
+      - series: 'sky_eventbroker_purchase_confirmation_parked_total{reason="invalid_payload"}'
+        values: '0 1+0x60'
+    promql_expr_test:
+      - expr: sum by (reason) (ALERTS{alertname=~"PurchaseConfirmationDelivery.*",alertstate="firing"})
+        eval_time: 5m
+        exp_samples:
+          - {labels: '{reason="other"}', value: 1}
+          - {labels: '{reason="terms_mismatch"}', value: 1}
+      - expr: sum by (reason) (ALERTS{alertname="PurchaseConfirmationDeliveryRetrying"})
+        eval_time: 45m
+        exp_samples:
+          - {labels: '{reason="other"}', value: 1}
+          - {labels: '{reason="terms_mismatch"}', value: 1}
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryRetrying"}
+        eval_time: 61m
+        exp_samples: []
+
+  - name: Parked rows page after five minutes even when present at the first scrape
+    interval: 1m
+    input_series:
+      - series: 'sky_eventbroker_purchase_confirmation_parked_rows{instance="first"}'
+        values: '1+0x5 0+0x2'
+      - series: 'sky_eventbroker_purchase_confirmation_parked_rows{instance="second"}'
+        values: '1+0x5 0+0x2'
+    promql_expr_test:
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryParked",alertstate="firing"}
+        eval_time: 4m
+        exp_samples: []
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryParked",alertstate="firing"}
+        eval_time: 5m
+        exp_samples:
+          - {labels: 'ALERTS{alertname="PurchaseConfirmationDeliveryParked",alertstate="firing",severity="critical",project="skyblock"}', value: 1}
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryParked",alertstate="firing"}
+        eval_time: 6m
+        exp_samples: []
+
+  - name: One unsent delivery warns as soon as its age exceeds one hour
+    interval: 1m
+    input_series:
+      - series: 'sky_eventbroker_purchase_confirmation_oldest_unsent_age_seconds{instance="first"}'
+        values: '3540+60x2'
+      - series: 'sky_eventbroker_purchase_confirmation_oldest_unsent_age_seconds{instance="second"}'
+        values: '3540+60x2'
+    promql_expr_test:
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryDelayed",alertstate="firing"}
+        eval_time: 1m
+        exp_samples: []
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryDelayed",alertstate="firing"}
+        eval_time: 2m
+        exp_samples:
+          - {labels: 'ALERTS{alertname="PurchaseConfirmationDeliveryDelayed",alertstate="firing",severity="warning",project="skyblock"}', value: 1}
+
+  - name: Permanent failures do not warn on retries while transient bursts do
+    interval: 1m
+    input_series:
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="invalid_payload"}'
+        values: '0 21+0x20'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="smtp_rejected_recipient"}'
+        values: '0 21+0x20'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="smtp_error"}'
+        values: '0 21+0x20'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="smtp_timeout"}'
+        values: '0 21+0x20'
+    promql_expr_test:
+      - expr: sum by (reason) (ALERTS{alertname=~"PurchaseConfirmationDelivery(Retrying|Failing)",alertstate="firing"})
+        eval_time: 17m
+        exp_samples:
+          - {labels: '{reason="smtp_error"}', value: 1}
+          - {labels: '{reason="smtp_timeout"}', value: 1}
+
+  - name: Initial recipient lookup failures warn that delivery can still occur
+    interval: 1m
+    input_series:
+      - series: sky_eventbroker_purchase_confirmation_no_email
+        values: '0 1'
+    alert_rule_test:
+      - alertname: PurchaseConfirmationRecipientLookupFailed
+        eval_time: 1m
+        exp_alerts:
+          - exp_labels: {severity: warning, project: skyblock}
+            exp_annotations:
+              summary: "A purchase confirmation recipient lookup failed"
+              description: "The indexer email lookup failed while preparing a purchase confirmation. The broker still attempts to queue the confirmation, and the delivery worker can resolve the recipient later."
+
+  - name: A dropped payment event pages after the counter increases
+    interval: 1m
+    input_series:
+      - series: sky_eventbroker_payment_confirmation_dropped_total
+        values: '0 1'
+    promql_expr_test:
+      - expr: ALERTS{alertname="PurchaseConfirmationPaymentEventDropped",alertstate="firing"}
+        eval_time: 1m
+        exp_samples:
+          - {labels: 'ALERTS{alertname="PurchaseConfirmationPaymentEventDropped",alertstate="firing",severity="critical",project="skyblock"}', value: 1}
