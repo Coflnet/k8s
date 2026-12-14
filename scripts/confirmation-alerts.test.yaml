@@ -1,0 +1,29 @@
+# helm template sky main/sky/chart -f main/sky/chart/eu.yaml --show-only charts/sky-event-broker/templates/alert-rules.yaml \
+#   | yq '.spec' | promtool test rules scripts/confirmation-alerts.test.yaml
+rule_files: [/dev/stdin]
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="other"}'
+        values: '0 1+0x60'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="terms_mismatch"}'
+        values: '0 1+0x60'
+      - series: 'sky_eventbroker_purchase_confirmation_attempt_failed_total{reason="smtp_error"}'
+        values: '0 1+0x60'
+      - series: 'sky_eventbroker_purchase_confirmation_parked_total{reason="invalid_payload"}'
+        values: '0 1+0x60'
+    promql_expr_test:
+      - expr: sum by (reason) (ALERTS{alertname=~"PurchaseConfirmationDelivery.*",alertstate="firing"})
+        eval_time: 5m
+        exp_samples:
+          - {labels: '{reason="other"}', value: 1}
+          - {labels: '{reason="terms_mismatch"}', value: 1}
+          - {labels: '{reason="invalid_payload"}', value: 1}
+      - expr: sum by (reason) (ALERTS{alertname="PurchaseConfirmationDeliveryRetrying"})
+        eval_time: 45m
+        exp_samples:
+          - {labels: '{reason="other"}', value: 1}
+          - {labels: '{reason="terms_mismatch"}', value: 1}
+      - expr: ALERTS{alertname="PurchaseConfirmationDeliveryRetrying"}
+        eval_time: 61m
+        exp_samples: []

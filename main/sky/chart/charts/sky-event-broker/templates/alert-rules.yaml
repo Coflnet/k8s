@@ -1,4 +1,5 @@
 {{ if .Values.enabled }}
+{{- $retryWarningReasons := "agreement_mismatch|terms_mismatch|withdrawal_mismatch|no_recipient|smtp_not_configured|other" }}
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -16,9 +17,17 @@ spec:
             project: skyblock
           annotations:
             summary: "A purchase confirmation could not be delivered ({{`{{`}} $labels.reason {{`}}`}})"
-            description: "At least one purchase confirmation was parked (reason: {{`{{`}} $labels.reason {{`}}`}}) and requires operator review. List them with GET /api/purchase-confirmations/parked (bearer PURCHASE_CONFIRMATIONS:READ_TOKEN); after fixing the cause, retry one with POST /api/purchase-confirmations/{reference}/requeue. Permanent reasons (agreement_mismatch, terms_mismatch, withdrawal_mismatch, smtp_rejected_recipient) park on the first attempt; transient ones only after 48 hours of retrying."
+            description: "At least one purchase confirmation was parked ({{`{{`}} $labels.reason {{`}}`}}) and requires operator review. List parked rows with GET /api/purchase-confirmations/parked (bearer PURCHASE_CONFIRMATIONS:READ_TOKEN). After fixing the cause, requeue a row with POST /api/purchase-confirmations/{reference}/requeue (bearer PURCHASE_CONFIRMATIONS:OPERATOR_TOKEN). Permanent failures (smtp_rejected_recipient and invalid_payload) park on the first attempt. Agreement, terms and withdrawal mismatches retry for at least 30 minutes. Other retryable failures park once the row is 48 hours old."
+        - alert: PurchaseConfirmationDeliveryRetrying
+          expr: sum by (reason) (increase(sky_eventbroker_purchase_confirmation_attempt_failed_total{reason=~"{{ $retryWarningReasons }}"}[1h])) > 0
+          labels:
+            severity: warning
+            project: skyblock
+          annotations:
+            summary: "A purchase confirmation delivery attempt failed ({{`{{`}} $labels.reason {{`}}`}})"
+            description: "At least one purchase confirmation delivery attempt failed with reason {{`{{`}} $labels.reason {{`}}`}} in the last hour. Check LastError on unsent rows in the sky_event PurchaseConfirmationDeliveries table."
         - alert: PurchaseConfirmationDeliveryFailing
-          expr: sum by (reason) (increase(sky_eventbroker_purchase_confirmation_attempt_failed_total[30m])) > 20
+          expr: sum by (reason) (increase(sky_eventbroker_purchase_confirmation_attempt_failed_total{reason!~"{{ $retryWarningReasons }}"}[30m])) > 20
           for: 15m
           labels:
             severity: warning
