@@ -159,7 +159,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/payments
-  tag: 4c55ef2609dc0c1019df2fb5d0a56307bcc7d0e9@sha256:fba77528c3d93fa95bc1eda56788eb2ce958a9e21878687ad4365bc905438301
+  tag: 2429314229afae6216a7861de6c24e5da4e54d37@sha256:aeb35bdeb52c050d501a96001a8e31d7b6a2e277e2aff0b1731878c8ad2f1c59
   pullPolicy: IfNotPresent
 
 ports:
