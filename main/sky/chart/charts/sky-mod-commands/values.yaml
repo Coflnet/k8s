@@ -3,7 +3,7 @@ replicaCount: 3
 
 image:
   repository: muehlhansfl/skymodcommands
-  tag: b1c1db23f4db59c44d555b1e32746fc182f625f5@sha256:7c3b8581bdc7985d29fb7a6a77656f5ac91c6a64cf23d8af34d9f26664e3b8b3
+  tag: dfc80a6e15c7fb16df16bcd1817e40a2b195a1b2@sha256:ca509641a428be4d22fc061470624fb848a3d4fc11d2ee2fcac69167d4c12833
   pullPolicy: IfNotPresent
 
 nameOverride: ""
