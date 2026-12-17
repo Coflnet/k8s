@@ -5,7 +5,7 @@ strategy: Recreate
 
 image:
   repository: muehlhansfl/skyindexer
-  tag: 97ea51266883f163afa1cdba18c7fda047830c10@sha256:6b099dd04a72f2e1f098aefa89f080325329702d3b139c8cde31b186cd5a38ff
+  tag: 288296e79c54041a2c60e5bf69f73321101e61f9@sha256:42cc7e5135d9954860b559ef8b85bbca99f54aac24e42efa8054e670bd0c8f38
   pullPolicy: IfNotPresent
 
 ports:
