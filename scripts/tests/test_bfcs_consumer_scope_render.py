@@ -58,4 +58,39 @@ class BfcsConsumerScope(unittest.TestCase):
                 self.assertFalse(any(e.get('value') == CONNECTION for e in env))
 
 
+class BfcsTrackingKey(unittest.TestCase):
+    def test_eu_with_all_fleet_overlays_keeps_revision_annotations(self):
+        bundle = CHART.parent
+        fleet = yaml.safe_load((bundle / 'fleet.yaml').read_text())
+        target = next(item for item in fleet['targetCustomizations'] if item['name'] == 'talos-eu-hcloud')
+        command = ['helm', 'template', 'sky', str(CHART), '-n', 'sky']
+        for path in target['helm']['valuesFiles']:
+            command.extend(['-f', str(bundle / path)])
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+        objects = {(doc['kind'], doc['metadata']['name']): doc for doc in yaml.safe_load_all(result.stdout) if doc}
+        api = objects['Rollout', 'sky-api']['spec']['template']
+        bfcs = objects['Deployment', 'sky-bfcs']['spec']['template']
+        self.assertIn('security.coflnet.com/pki-revision', api['metadata']['annotations'])
+        self.assertIn('security.coflnet.com/pki-revision', bfcs['metadata']['annotations'])
+        self.assert_bfcs_openbao(bfcs['spec'], 'jwt-talos-eu')
+
+    def test_linode_reads_bfcs_key_via_openbao(self):
+        bfcs = render('linode')['Deployment', 'sky-bfcs']['spec']['template']['spec']
+        self.assert_bfcs_openbao(bfcs, 'jwt-talos-linode')
+
+    def test_remote_edges_use_managed_secret_reference(self):
+        for cluster in ('cloudfanatic', 'datawagon', 'contabo'):
+            with self.subTest(cluster=cluster):
+                bfcs = render(cluster)['Deployment', 'sky-bfcs']['spec']['template']['spec']
+                env = [item for item in bfcs['containers'][0]['env'] if item['name'] == 'TRACK_FOUND_API_KEY']
+                self.assertEqual(env, [{'name': 'TRACK_FOUND_API_KEY', 'valueFrom': {'secretKeyRef': {
+                    'name': 'sky-bfcs-flip-tracking', 'key': 'api-key', 'optional': True}}}])
+
+    def assert_bfcs_openbao(self, pod, auth_path):
+        env = {item['name']: item.get('value') for item in pod['containers'][0]['env']}
+        self.assertNotIn('TRACK_FOUND_API_KEY', env)
+        self.assertEqual(env['OPENBAO__AUTH_PATH'], auth_path)
+        self.assertEqual(env['OPENBAO__PATH'], 'sky/sky-bfcs')
+
+
 if __name__ == '__main__': unittest.main()
