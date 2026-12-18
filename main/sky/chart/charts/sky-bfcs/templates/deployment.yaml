@@ -23,7 +23,9 @@ spec:
         {{- with $sharedRedis.publisherRevision }}
         pki.coflnet.com/bfcs-publisher-revision: {{ . | quote }}
         {{- end }}
-        {{ toYaml .Values.global.podAnnotations | nindent 8 }}
+        {{- with .Values.global.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         {{- if and .Values.pki.enabled .Values.pki.applicationEnabled }}
         security.coflnet.com/pki-revision: {{ .Values.pki.revision | quote }}
         {{- end }}
@@ -120,6 +122,14 @@ spec:
             value: "90"
           - name: OPENBAO__RETRY_DELAY_SECONDS
             value: "2"
+          {{- end }}
+          {{- if not .Values.global.openbaoAuthPath }}
+          - name: TRACK_FOUND_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: sky-bfcs-flip-tracking
+                key: api-key
+                optional: true
           {{- end }}
           {{ if .Values.envVars }}
           {{ include "coflnet.envVars" (dict "root" . "env" .Values.envVars) | nindent 10 }}

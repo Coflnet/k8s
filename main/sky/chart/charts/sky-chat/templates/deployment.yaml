@@ -21,7 +21,9 @@ spec:
         app: {{ .Chart.Name }}
         security.coflnet.com/k8s-api-access: "false"
       annotations:
-        {{ toYaml .Values.global.podAnnotations | nindent 8 }}
+        {{- with .Values.global.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         {{- if $pkiPrepared }}
         security.coflnet.com/pki-revision: {{ .Values.pki.revision | quote }}
         {{- end }}
