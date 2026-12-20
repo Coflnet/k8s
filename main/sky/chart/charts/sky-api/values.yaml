@@ -10,7 +10,7 @@ replicaCount: 3
 
 image:
   repository: muehlhansfl/skyapi
-  tag: b1e06ab4c0e5217efc00977560662d5f897eccb9@sha256:0acac24b15238e68609f5b65cacd114b266f56f61ce07cb211425c46b810d63a
+  tag: 0ba771fce0dd45ed8102a984840c617c54c7788a@sha256:fd2e6c92aca450236062d2b967ca317b864dff5f0bf9f2d9d70d680d1314b54c
   pullPolicy: IfNotPresent
 
 ingress:
