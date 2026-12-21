@@ -1,4 +1,5 @@
 {{ if .Values.enabled }}
+{{- $retryWarningReasons := "agreement_mismatch|terms_mismatch|withdrawal_mismatch|no_recipient|smtp_not_configured|other" }}
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -15,15 +16,40 @@ spec:
             severity: critical
             project: skyblock
           annotations:
-            summary: "A purchase confirmation could not be delivered"
-            description: "At least one purchase confirmation exhausted all delivery retries and requires operator review."
-        - alert: PurchaseConfirmationRecipientMissing
+            summary: "A purchase confirmation could not be delivered ({{`{{`}} $labels.reason {{`}}`}})"
+            description: "At least one purchase confirmation was parked ({{`{{`}} $labels.reason {{`}}`}}) and requires operator review. List parked rows with GET /api/purchase-confirmations/parked (bearer PURCHASE_CONFIRMATIONS:READ_TOKEN). After fixing the cause, requeue a row with POST /api/purchase-confirmations/{reference}/requeue (bearer PURCHASE_CONFIRMATIONS:OPERATOR_TOKEN). Permanent failures (smtp_rejected_recipient and invalid_payload) park on the first attempt. Agreement, terms and withdrawal mismatches retry for at least 30 minutes. SMTP timeouts stop after at most ten attempts. Other transient failures retry for up to 48 hours from creation."
+        - alert: PurchaseConfirmationDeliveryRetrying
+          expr: sum by (reason) (increase(sky_eventbroker_purchase_confirmation_attempt_failed_total{reason=~"{{ $retryWarningReasons }}"}[1h])) > 0
+          labels:
+            severity: warning
+            project: skyblock
+          annotations:
+            summary: "A purchase confirmation delivery attempt failed ({{`{{`}} $labels.reason {{`}}`}})"
+            description: "At least one purchase confirmation delivery attempt failed with reason {{`{{`}} $labels.reason {{`}}`}} in the last hour. Check LastError on unsent rows in the sky_event PurchaseConfirmationDeliveries table."
+        - alert: PurchaseConfirmationDeliveryFailing
+          expr: sum by (reason) (increase(sky_eventbroker_purchase_confirmation_attempt_failed_total{reason!~"{{ $retryWarningReasons }}|invalid_payload|smtp_rejected_recipient"}[30m])) > 20
+          for: 15m
+          labels:
+            severity: warning
+            project: skyblock
+          annotations:
+            summary: "Purchase confirmation delivery attempts keep failing ({{`{{`}} $labels.reason {{`}}`}})"
+            description: "More than 20 purchase confirmation delivery attempts failed with reason {{`{{`}} $labels.reason {{`}}`}} in 30 minutes. Check LastError on unsent rows in the sky_event PurchaseConfirmationDeliveries table."
+        - alert: PurchaseConfirmationRecipientLookupFailed
           expr: increase(sky_eventbroker_purchase_confirmation_no_email[15m]) > 0
+          labels:
+            severity: warning
+            project: skyblock
+          annotations:
+            summary: "A purchase confirmation recipient lookup failed"
+            description: "The indexer email lookup failed while preparing a purchase confirmation. The broker still attempts to queue the confirmation, and the delivery worker can resolve the recipient later."
+        - alert: PurchaseConfirmationPaymentEventDropped
+          expr: increase(sky_eventbroker_payment_confirmation_dropped_total[15m]) > 0
           labels:
             severity: critical
             project: skyblock
           annotations:
-            summary: "A purchase confirmation has no recipient"
-            description: "At least one purchase confirmation could not be queued because no email address was found for the purchaser."
+            summary: "The broker dropped a payment event for a purchase confirmation"
+            description: "The broker failed to record a purchase confirmation and dropped the payment event to keep processing the partition. Check the broker logs for the payment provider and transaction ID."
 ---
 {{ end }}
