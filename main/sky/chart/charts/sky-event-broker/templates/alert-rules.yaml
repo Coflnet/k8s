@@ -17,7 +17,7 @@ spec:
             project: skyblock
           annotations:
             summary: "A purchase confirmation could not be delivered ({{`{{`}} $labels.reason {{`}}`}})"
-            description: "At least one purchase confirmation was parked ({{`{{`}} $labels.reason {{`}}`}}) and requires operator review. List parked rows with GET /api/purchase-confirmations/parked (bearer PURCHASE_CONFIRMATIONS:READ_TOKEN). After fixing the cause, requeue a row with POST /api/purchase-confirmations/{reference}/requeue (bearer PURCHASE_CONFIRMATIONS:OPERATOR_TOKEN). Permanent failures (smtp_rejected_recipient and invalid_payload) park on the first attempt. Agreement, terms and withdrawal mismatches retry for at least 30 minutes. Other retryable failures park once the row is 48 hours old."
+            description: "At least one purchase confirmation was parked ({{`{{`}} $labels.reason {{`}}`}}) and requires operator review. List parked rows with GET /api/purchase-confirmations/parked (bearer PURCHASE_CONFIRMATIONS:READ_TOKEN). After fixing the cause, requeue a row with POST /api/purchase-confirmations/{reference}/requeue (bearer PURCHASE_CONFIRMATIONS:OPERATOR_TOKEN). Permanent failures (smtp_rejected_recipient and invalid_payload) park on the first attempt. Agreement, terms and withdrawal mismatches retry for at least 30 minutes. SMTP timeouts stop after at most ten attempts. Other transient failures retry for up to 48 hours from creation."
         - alert: PurchaseConfirmationDeliveryRetrying
           expr: sum by (reason) (increase(sky_eventbroker_purchase_confirmation_attempt_failed_total{reason=~"{{ $retryWarningReasons }}"}[1h])) > 0
           labels:
