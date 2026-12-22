@@ -608,7 +608,7 @@ sky-bazaar:
     # that ended more than 61 days ago). 2026-11-19: full copy of the bucket on
     # /storage/backup/skybazaar-cold (71,794 objects, every MD5 = ETag).
     - name: HISTORY_ARCHIVE__DELETE_ARCHIVED
-      value: "true"
+      value: "false"
     - name: HISTORY_ARCHIVE__DELETE_MARGIN_DAYS
       value: "31"
     - name: HISTORY_ARCHIVE__MAX_DELETES_PER_SWEEP
