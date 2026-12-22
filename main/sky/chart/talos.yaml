@@ -506,7 +506,7 @@ sky-auctions:
     # sealed each month; SkyIndexer imports the R2 manifests into MariaDB. No deletion. Reads MariaDB only (DBConnection
     # from OpenBao kv/sky/sky-auctions, a read-only user is enough), markers in SETTINGS_REDIS_HOST (sky-settings-redis).
     # 2021-04+ need scylla_at for the SkyIndexer MariaDB retention gate and for any Scylla delete.
-    # After widening the range, DEL auctions_archive:v2:sweep_complete once on sky-settings-redis (else the sweep stays idle).
+    # A wider range needs no Redis change: sweep_complete records the swept range and only counts for that.
     - name: ARCHIVE__ENABLED
       value: "true"
     - name: ARCHIVE__OLDEST_MONTH
@@ -517,6 +517,10 @@ sky-auctions:
     # Sweep and audit continue to here (newest month SkyIndexer has closed on 2026-12-22). Needs the image that knows the setting.
     - name: ARCHIVE__SWEEP_NEWEST_MONTH
       value: "2026-11"
+    # List the partitions at ALL, so none that only one replica holds is missed. The scan (new range, or list older than
+    # 30 days) waits while a Scylla node is down.
+    - name: ARCHIVE__SCAN_CONSISTENCY
+      value: "ALL"
     # Read-only Scylla vs R2 audit (results under auctions/v2/_meta/audit/scylla/), months default to the sweep range and
     # trail the import; reads at consistency ALL, so it is paced.
     - name: ARCHIVE__AUDIT_ENABLED
