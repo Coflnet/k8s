@@ -5,7 +5,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skymcconnect
-  tag: df28acebdea0d0608f9f3e0df124302ad6420a3a@sha256:bcafc41cce7b4efdc3e5b874f3da2469e0dff5cb1b209a438185ab9e871478e9
+  tag: e66a2488d39bb957a328a9a1d0cae6acc058ddcd@sha256:9a1dee014c7240dbbbd4adb8d0b0355342a950f749d7a6f186e5dcf89b50e094
   pullPolicy: IfNotPresent
 
 ports:
