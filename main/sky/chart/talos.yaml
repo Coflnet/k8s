@@ -617,6 +617,10 @@ sky-bazaar:
     # pressure; eu-worker1 has ~8 cores spare. Raise to 4 only if p99 stays flat.
     - name: HISTORY_ARCHIVE__PARALLEL_PRODUCTS
       value: "3"
+    # Compares every QuickStatusMin row with R2 between two sweeps and adds missing ones.
+    # Needs DELETE_ARCHIVED=false and no pod from before SkyBazaar #24. Never drops the table.
+    - name: HISTORY_ARCHIVE__LEGACY_AUDIT_ENABLED
+      value: "true"
     - name: HISTORY_ARCHIVE__DROP_LEGACY_TABLE
       value: "false"
     # One-off rebuild of QuickStatusDaly from the 5-minute tiers (hot, R2, legacy):
