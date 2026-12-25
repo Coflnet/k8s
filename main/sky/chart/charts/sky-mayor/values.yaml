@@ -6,7 +6,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/sky-mayor
-  tag: b7a24d26faef9f42aa3c5aac4381a20e962a4627@sha256:6ff6dde8eeb028fbfe6a802eb984c827ae223add267e28f0aaa7095fccc7d5f0
+  tag: b27616b18ebb2ff8e896d9b4be9574e8f24cbbcf@sha256:435516881cf549479c80c16991cdfe7d2c4dde22c0b6f8afc0b36d5c993d6767
   pullPolicy: IfNotPresent
 
 ports:
