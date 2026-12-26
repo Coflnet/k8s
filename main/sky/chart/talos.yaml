@@ -155,8 +155,8 @@ global:
     skyDatabaseEndpoints:
       - "194.163.151.190"
     itemsDatabaseEndpoints:
-      - "164.68.111.117"
-      - "164.68.127.152"
+      - "167.235.91.77"
+      - "185.203.217.119"
       - "194.163.151.190"
 
   # Self-healing for the Cilium EndpointSlice->eBPF desync bug (1.19.x) that
