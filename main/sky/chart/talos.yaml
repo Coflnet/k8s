@@ -151,6 +151,7 @@ global:
     skyDatabaseEndpoints:
       - "194.163.151.190"
     itemsDatabaseEndpoints:
+      - "167.235.91.77"
       - "185.203.217.119"
       - "194.163.151.190"
 
