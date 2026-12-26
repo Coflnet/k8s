@@ -1,0 +1,16 @@
+{{ if .Values.enabled }}
+# A drain evicts one pod at a time and waits until its replacement is ready.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+    app: {{ .Chart.Name }}
+spec:
+  maxUnavailable: 1
+  # An already unready pod must never make a node drain wait forever.
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+{{ end }}
