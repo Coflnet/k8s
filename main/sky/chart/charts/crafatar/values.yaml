@@ -6,7 +6,7 @@ revisionHistoryLimit: 5
 
 image:
   repository: muehlhansfl/crafatar
-  tag: f17f1ddaa434c3f98191bd855579bb3618c55563@sha256:1167c3f4ab2be31753bb757f0327d4a579836539ae92a036b59729b9c96d8b0d
+  tag: 05facc5e357ba5e0db8c94ae64bdbd257da2535e@sha256:312c9a3ef60d2263d4042bfc39a9f5a38862f7ea1a0a0d6b3dec0da0abdf1af2
   pullPolicy: IfNotPresent
 
 ports:
