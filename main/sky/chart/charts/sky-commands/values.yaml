@@ -31,7 +31,7 @@ diagnostics:
   enabled: true
   image:
     repository: mcr.microsoft.com/dotnet/monitor
-    tag: "10.0.3@sha256:f4d9709b09339162d07604068bd7159661bd899cd22fcbabad856d979076d2a5"
+    tag: "10.0.5@sha256:99684278314088c1b43ffedf2f3b3e368d090839d41d4e49feb25fdc90430948"
     pullPolicy: IfNotPresent
   workingSetThresholdMb: 3300
   artifactsSizeLimit: 7Gi
