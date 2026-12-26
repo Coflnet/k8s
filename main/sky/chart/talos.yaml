@@ -84,8 +84,6 @@ global:
       sky-global-redis: persistent-v1
       sky-mc-connect-redis: persistent-v1
       sky-mod-commands-redis: persistent-v1
-      sky-player-name-redis: persistent-v1
-      sky-player-state-redis: persistent-v1
       sky-profiles-redis: persistent-v1
       sky-proxy-redis: persistent-v1
       sky-settings-redis: persistent-v1
@@ -97,8 +95,6 @@ global:
       sky-global-redis: true
       sky-mc-connect-redis: true
       sky-mod-commands-redis: true
-      sky-player-name-redis: true
-      sky-player-state-redis: true
       sky-profiles-redis: true
       sky-proxy-redis: true
       sky-settings-redis: true
@@ -1363,8 +1359,6 @@ redisUpgrade:
     - name: sky-global-redis
     - name: sky-mc-connect-redis
     - name: sky-mod-commands-redis
-    - name: sky-player-name-redis
-    - name: sky-player-state-redis
     - name: sky-profiles-redis
     - name: sky-proxy-redis
     - name: sky-settings-redis
@@ -1399,14 +1393,6 @@ redisUpgrade:
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-mod-commands-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
-      route: persistent-v1
-      storageClassName: longhorn-encrypted
-    - name: sky-player-name-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
-      route: persistent-v1
-      storageClassName: longhorn-encrypted
-    - name: sky-player-state-redis
       image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted

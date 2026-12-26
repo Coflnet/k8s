@@ -10,8 +10,6 @@ global:
     - sky-global-redis
     - sky-mc-connect-redis
     - sky-mod-commands-redis
-    - sky-player-name-redis
-    - sky-player-state-redis
     - sky-profiles-redis
     - sky-proxy-redis
     - sky-settings-redis
@@ -24,8 +22,6 @@ global:
     - sky-auctions-redis
     - sky-commands-redis
     - sky-mc-connect-redis
-    - sky-player-name-redis
-    - sky-player-state-redis
     - sky-global-redis
     - sky-mod-commands-redis
     - sky-settings-redis
@@ -48,7 +44,5 @@ global:
       sky-bfcs-redis-shared: 500m
       sky-commands-redis: 500m
       sky-mc-connect-redis: 500m
-      sky-player-name-redis: 500m
-      sky-player-state-redis: 500m
       sky-profiles-redis: 500m
       sky-proxy-redis: 500m
