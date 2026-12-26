@@ -5,7 +5,7 @@ strategy: Recreate
 
 image:
   repository: muehlhansfl/skysubscriptions
-  tag: 45f27d3a2fa8aadb8342baf6228b43ca313a77a5@sha256:72cc07968edf54767db68c3f4cd5492bb86b37ea2088d564bfa1ba76229c7f59
+  tag: 2dfd1f870ce1bb844507516ea9415f3cec253006@sha256:631040871bc86fc8f51f823af88b683e33a035fb226df624058446ce56a3e38f
   pullPolicy: IfNotPresent
 
 ports:
