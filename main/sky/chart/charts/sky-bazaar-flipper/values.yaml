@@ -4,7 +4,7 @@ replicaCount: 2
 strategy: RollingUpdate
 image:
   repository: muehlhansfl/skybazaarflipper
-  tag: e5a72a71170551d471419f0dd4c8aa9a7f46c6ec@sha256:5793c140f11427b4e4c8cd77abb01d9a4be63a4c205d55bad898be36402c31c0
+  tag: 538238cc832081a91cecd2bb852f28eaae98bf9a@sha256:716230193632a7288b8a315db62ec7508cf43149fb8547a3e9c3225e61bc1cdc
   pullPolicy: IfNotPresent
 
 ports:
