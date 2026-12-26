@@ -15,8 +15,6 @@ RAISED_EU = {
     'sky-bfcs-redis-shared',
     'sky-commands-redis-upgrade',
     'sky-mc-connect-redis-upgrade',
-    'sky-player-name-redis-upgrade',
-    'sky-player-state-redis-upgrade',
     'sky-profiles-redis-upgrade',
     'sky-proxy-redis-upgrade',
 }
