@@ -3,8 +3,10 @@
 {{- $tlsConfig := ($.Values.global | default dict).redisOptionalTls | default dict }}
 {{- $tls := and $tlsConfig.enabled $tlsConfig.listenersEnabled (has $name (dig "listenerServices" ($tlsConfig.services | default list) $tlsConfig)) (not (has $name ($tlsConfig.externalReloaderServices | default list))) }}
 {{- $route := required "redisUpgrade.candidates[].route is required" .route }}
-{{- $class := required "redisUpgrade.candidates[].storageClassName is required" .storageClassName }}
 {{- if or (eq $name "sky-event-broker-redis") (eq $name "sky-bfcs-redis") }}{{ fail "Broker and BFCS do not use replica handoff" }}{{ end }}
+{{- $cacheOnly := dig "redisUpgrade" "cacheOnly" $name false ($.Values.global | default dict) }}
+{{- if not $cacheOnly }}
+{{- $class := required "redisUpgrade.candidates[].storageClassName is required" .storageClassName }}
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -24,6 +26,7 @@ spec:
   resources:
     requests:
       storage: {{ .storageSize | default "1Gi" }}
+{{- end }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -52,6 +55,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         fsGroup: 999
+      {{- if not $cacheOnly }}
       initContainers:
       - name: redis-config
         image: {{ .image | default "redis:7.2.16@sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c" }}
@@ -79,20 +83,36 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /data
+      {{- end }}
       containers:
       - name: redis
         image: {{ .image | default "redis:7.2.16@sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c" }}
         args:
+        {{- if $cacheOnly }}
+        # Everything in here can be rebuilt: start empty anywhere instead of waiting for a volume.
+        - --save
+        - ""
+        - --appendonly
+        - "no"
+        - --protected-mode
+        - "no"
+        {{- else }}
         - /data/redis.conf
+        {{- end }}
         {{- if $tls }}
         {{- include "coflnet.redisOptionalTls.args" . | nindent 8 }}
         {{- end }}
         readinessProbe:
+          {{- if $cacheOnly }}
+          tcpSocket:
+            port: 6379
+          {{- else }}
           exec:
             command:
             - sh
             - -ec
             - 'test -f /data/active && test "$(redis-cli --raw ROLE | head -1)" = master'
+          {{- end }}
           periodSeconds: 2
           failureThreshold: 1
         {{- with .startupSeconds }}
@@ -139,6 +159,10 @@ spec:
       {{- include "coflnet.redisOptionalTls.volume" (dict "name" $name "config" $tlsConfig) | nindent 6 }}
       {{- end }}
       - name: data
+        {{- if $cacheOnly }}
+        emptyDir: {}
+        {{- else }}
         persistentVolumeClaim:
           claimName: {{ $name }}-upgrade
+        {{- end }}
 {{- end }}

@@ -88,6 +88,11 @@ global:
       sky-proxy-redis: persistent-v1
       sky-settings-redis: persistent-v1
       sky-sniper-redis: persistent-v1
+    # Only data that can be rebuilt: no volume, starts empty on any node.
+    cacheOnly:
+      sky-commands-redis: true
+      sky-profiles-redis: true
+      sky-proxy-redis: true
     retired:
       sky-api-redis: true
       sky-auctions-redis: true
