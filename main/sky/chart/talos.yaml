@@ -1394,12 +1394,15 @@ redisUpgrade:
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-player-name-redis
+      # First step of the 7.2.17 update; the default in templates/redis-upgrade-candidates.yaml follows.
+      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-player-state-redis
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-profiles-redis
+      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-proxy-redis
