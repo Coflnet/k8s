@@ -95,6 +95,14 @@ spec:
             - 'test -f /data/active && test "$(redis-cli --raw ROLE | head -1)" = master'
           periodSeconds: 2
           failureThreshold: 1
+        {{- with .startupSeconds }}
+        # redis answers PING with LOADING until its data is in memory.
+        startupProbe:
+          exec:
+            command: [sh, -ec, 'test "$(redis-cli --raw PING)" = PONG']
+          periodSeconds: 5
+          failureThreshold: {{ div . 5 }}
+        {{- end }}
         livenessProbe:
           exec:
             command: [sh, -ec, 'test "$(redis-cli --raw PING)" = PONG']
