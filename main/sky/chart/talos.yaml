@@ -1370,11 +1370,13 @@ redisUpgrade:
     - name: sky-settings-redis
     - name: sky-sniper-redis
   candidates:
+    # 7.2.17 in stages; the default in templates/redis-upgrade-candidates.yaml follows.
     - name: sky-api-redis
       disableAutomaticRdb: true
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-auctions-redis
+      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-commands-redis
@@ -1388,17 +1390,18 @@ redisUpgrade:
       # 7d max working set 443Mi (2026-10-25); the default limit is 512Mi.
       memoryLimit: 1Gi
     - name: sky-mc-connect-redis
+      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-mod-commands-redis
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-player-name-redis
-      # First step of the 7.2.17 update; the default in templates/redis-upgrade-candidates.yaml follows.
       image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-player-state-redis
+      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-profiles-redis
@@ -1406,6 +1409,7 @@ redisUpgrade:
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-proxy-redis
+      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-settings-redis
