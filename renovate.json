@@ -6,6 +6,47 @@
     ":semanticCommits"
   ],
   "osvVulnerabilityAlerts": true,
-  "prConcurrentLimit": 6,
-  "prHourlyLimit": 2
+  "platformAutomerge": false,
+  "separateMinorPatch": true,
+  "prConcurrentLimit": 20,
+  "prHourlyLimit": 2,
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Third-party images pinned as tag@digest in the Helm templates. Own images are pinned by Argo.",
+      "managerFilePatterns": ["/^main/.+\\.yaml$/"],
+      "matchStrings": ["[\\s\"'](?<depName>[a-z0-9][a-z0-9./-]*):(?<currentValue>[^\\s\"'@]+)@(?<currentDigest>sha256:[a-f0-9]{64})"],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Argo promotes and pins our own images.",
+      "matchPackageNames": ["/coflnet/", "/muehlhansfl/", "/ekwav/"],
+      "enabled": false
+    },
+    {
+      "description": "Databases replaced in September 2026; they stay at zero replicas.",
+      "matchPackageNames": ["redis"],
+      "matchCurrentValue": "/^7\\.0\\./",
+      "enabled": false
+    },
+    {
+      "description": "Minor and major versions wait for a tick on the dependency dashboard.",
+      "matchUpdateTypes": ["minor", "major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Redis patches and rebuilds merge themselves at night (UTC) after one day, once the check is green. The lookup already enforces the day; a digest has no release date, so its own age status would stay pending.",
+      "matchPackageNames": ["redis"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "matchCurrentValue": "/^7\\.2\\.\\d+$/",
+      "minimumReleaseAge": "1 day",
+      "minimumReleaseAgeBehaviour": "timestamp-required",
+      "statusCheckWhen": {"minimumReleaseAge": "never"},
+      "automerge": true,
+      "automergeSchedule": ["* 3-5 * * *"]
+    }
+  ]
 }
