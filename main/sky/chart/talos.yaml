@@ -1371,22 +1371,17 @@ redisUpgrade:
     - name: sky-settings-redis
     - name: sky-sniper-redis
   candidates:
-    # 7.2.17 in stages; the default in templates/redis-upgrade-candidates.yaml follows.
     - name: sky-api-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       disableAutomaticRdb: true
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-auctions-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-commands-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-global-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
       # Leave room for the live AOF, RDB snapshot and temporary persistence files.
@@ -1396,26 +1391,20 @@ redisUpgrade:
       # Loading took 24s on 2026-12-12; the liveness probe alone kills it after 20 to 30s.
       startupSeconds: 300
     - name: sky-mc-connect-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-mod-commands-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-profiles-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-proxy-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-settings-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted
     - name: sky-sniper-redis
-      image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
       route: persistent-v1
       storageClassName: longhorn-encrypted

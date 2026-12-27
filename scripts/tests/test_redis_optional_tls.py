@@ -11,7 +11,7 @@ from cryptography.x509.oid import NameOID, ExtendedKeyUsageOID
 if len(sys.argv) not in (2, 3) or not Path(sys.argv[1]).is_file():
  raise SystemExit('Usage: test_redis_optional_tls.py RELOADER_SCRIPT [RESULT_JSON]')
 PYTHON='python:3.13-alpine@sha256:8bcfa47b04b853a17aaf909362b847b2112fd6ec4105ea553ef9a43bafbb5916'
-IMAGES=[('redis72','redis@sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c','redis-server','redis-cli'),('valkey72','valkey/valkey@sha256:cbfcb3772ceb0f87ba2bfb2948a3339659696538e9456c0da23edc99fdefb70a','valkey-server','valkey-cli'),('redis74','redis@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499','redis-server','redis-cli')]
+IMAGES=[('redis72','redis@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5','redis-server','redis-cli'),('valkey72','valkey/valkey@sha256:cbfcb3772ceb0f87ba2bfb2948a3339659696538e9456c0da23edc99fdefb70a','valkey-server','valkey-cli'),('redis74','redis@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499','redis-server','redis-cli')]
 def command(*argv):
  result=subprocess.run(argv,capture_output=True,text=True)
  if result.returncode: raise RuntimeError(f'{argv[0:3]} failed: {result.stderr[-1500:]} {result.stdout[-1500:]}')
