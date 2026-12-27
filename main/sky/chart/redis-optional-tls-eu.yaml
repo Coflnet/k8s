@@ -5,12 +5,10 @@ global:
     trustBundleConfigMap: redis-shared-root-trust
     services:
     - sky-api-redis
-    - sky-commands-redis
     - sky-profiles-redis
     listenersEnabled: true
     listenerServices:
     - sky-api-redis
-    - sky-commands-redis
     - sky-profiles-redis
     externalReloaderServices: []
     clusterIdentity: talos-eu
@@ -19,5 +17,4 @@ global:
     reloaderCpuLimits:
       sky-api-redis: 500m
       sky-bfcs-redis-shared: 500m
-      sky-commands-redis: 500m
       sky-profiles-redis: 500m
