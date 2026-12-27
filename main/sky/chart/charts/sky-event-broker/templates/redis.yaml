@@ -28,7 +28,7 @@ spec:
       {{- end }}
       containers:
       - name: {{ .Chart.Name }}-redis
-        image: redis:7.2.16@sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c
+        image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
         {{- if .Values.redis.persistence.enabled }}
         args:
           {{- if .Values.redis.persistence.enabled }}
