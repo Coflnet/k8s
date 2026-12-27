@@ -5,11 +5,9 @@ global:
     trustBundleConfigMap: redis-shared-root-trust
     services:
     - sky-api-redis
-    - sky-profiles-redis
     listenersEnabled: true
     listenerServices:
     - sky-api-redis
-    - sky-profiles-redis
     externalReloaderServices: []
     clusterIdentity: talos-eu
     # At 100m a reloader health check can exceed its 5 s timeout on a slower node
@@ -17,4 +15,3 @@ global:
     reloaderCpuLimits:
       sky-api-redis: 500m
       sky-bfcs-redis-shared: 500m
-      sky-profiles-redis: 500m
