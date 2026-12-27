@@ -8,8 +8,8 @@ metadata:
   annotations:
     maintenance.coflnet.com/max-downtime-seconds: "0"
 spec:
-  # .spec.selector is owned by Argo Rollouts (blueGreen previewService); omitted so
-  # Fleet's server-side apply does not conflict with the rollouts-controller.
+  # Argo Rollouts sets the selector; a deployment keeps its current value.
+  {{- include "coflnet.rolloutServiceSelector" (dict "namespace" .Release.Namespace "name" (printf "%s-preview" .Chart.Name)) | nindent 2 }}
   ports:
     - port: 80
       targetPort: 3000

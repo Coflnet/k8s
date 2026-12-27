@@ -18,11 +18,11 @@ diff:
       operations:
         - op: remove
           path: /endpoints
+    # Not `operations`: without a name those match no object.
     - apiVersion: v1
       kind: Service
-      operations:
-        - op: remove
-          path: /spec/selector
+      jsonPointers:
+        - /spec/selector
 
 helm:
   chart: ./chart

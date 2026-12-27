@@ -9,8 +9,8 @@ metadata:
   labels:
     app: {{ .Chart.Name }}-stable
 spec:
-  # .spec.selector is owned by Argo Rollouts (canary stableService); omitted so
-  # Fleet's server-side apply does not conflict with the rollouts-controller.
+  # Argo Rollouts sets the selector; a deployment keeps its current value.
+  {{- include "coflnet.rolloutServiceSelector" (dict "namespace" .Release.Namespace "name" (printf "%s-stable" .Chart.Name)) | nindent 2 }}
   ports:
     {{ toYaml .Values.serivcePorts | nindent 4 }}
 ---
