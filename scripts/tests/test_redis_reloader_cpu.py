@@ -1,4 +1,4 @@
-"""redis-tls-reloader CPU limits: only services listed for EU get a higher limit."""
+"""redis-tls-reloader: only the shared BFCS Redis has TLS clients, with a higher CPU limit in EU."""
 from pathlib import Path
 import subprocess
 import unittest
@@ -9,15 +9,7 @@ SKY = Path(__file__).resolve().parents[2] / 'main/sky'
 DEFAULT_LIMIT = '100m'
 EU = 'talos-eu-hcloud'
 # Deployments approved to differ from the default. Each restarts when its limit changes.
-RAISED_EU = {
-    'sky-api-redis-upgrade',
-    'sky-auctions-redis-upgrade',
-    'sky-bfcs-redis-shared',
-    'sky-commands-redis-upgrade',
-    'sky-mc-connect-redis-upgrade',
-    'sky-profiles-redis-upgrade',
-    'sky-proxy-redis-upgrade',
-}
+RAISED_EU = {'sky-bfcs-redis-shared'}
 
 
 def fleet_values(cluster):
@@ -52,10 +44,8 @@ def other_targets():
 
 
 class ReloaderCpuTest(unittest.TestCase):
-    def test_exactly_the_approved_eu_deployments_get_500m(self):
-        raised = {name: limit for name, limit in reloader_limits(EU).items()
-                  if limit != DEFAULT_LIMIT}
-        self.assertEqual(raised, {name: '500m' for name in RAISED_EU})
+    def test_only_the_approved_eu_deployments_have_a_reloader_and_get_500m(self):
+        self.assertEqual(reloader_limits(EU), {name: '500m' for name in RAISED_EU})
 
     def test_unlisted_services_fall_back_to_the_default(self):
         limits = reloader_limits(EU, '--set', 'global.redisOptionalTls.reloaderCpuLimits=null')

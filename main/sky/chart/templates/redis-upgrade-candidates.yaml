@@ -1,7 +1,5 @@
 {{- range (.Values.redisUpgrade | default dict).candidates }}
 {{- $name := required "redisUpgrade.candidates[].name is required" .name }}
-{{- $tlsConfig := ($.Values.global | default dict).redisOptionalTls | default dict }}
-{{- $tls := and $tlsConfig.enabled $tlsConfig.listenersEnabled (has $name (dig "listenerServices" ($tlsConfig.services | default list) $tlsConfig)) (not (has $name ($tlsConfig.externalReloaderServices | default list))) }}
 {{- $route := required "redisUpgrade.candidates[].route is required" .route }}
 {{- if or (eq $name "sky-event-broker-redis") (eq $name "sky-bfcs-redis") }}{{ fail "Broker and BFCS do not use replica handoff" }}{{ end }}
 {{- $cacheOnly := dig "redisUpgrade" "cacheOnly" $name false ($.Values.global | default dict) }}
@@ -99,9 +97,6 @@ spec:
         {{- else }}
         - /data/redis.conf
         {{- end }}
-        {{- if $tls }}
-        {{- include "coflnet.redisOptionalTls.args" . | nindent 8 }}
-        {{- end }}
         readinessProbe:
           {{- if $cacheOnly }}
           tcpSocket:
@@ -148,16 +143,7 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /data
-        {{- if $tls }}
-        {{- include "coflnet.redisOptionalTls.mount" . | nindent 8 }}
-        {{- end }}
-      {{- if $tls }}
-      {{- include "coflnet.redisOptionalTls.reloader" (dict "cpuLimit" (get ($tlsConfig.reloaderCpuLimits | default dict) $name) "serverName" (printf "%s.%s.svc.cluster.local" $name $.Release.Namespace)) | nindent 6 }}
-      {{- end }}
       volumes:
-      {{- if $tls }}
-      {{- include "coflnet.redisOptionalTls.volume" (dict "name" $name "config" $tlsConfig) | nindent 6 }}
-      {{- end }}
       - name: data
         {{- if $cacheOnly }}
         emptyDir: {}
