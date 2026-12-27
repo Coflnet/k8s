@@ -5,7 +5,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skyflipper
-  tag: 882bd2a720e0ef592b71d403c16862e056561fcb@sha256:d14016473e28031a147ebeeeea402b85ce3435a1a4e908a9a8c8a1b77c962171
+  tag: 222f69daa19866ed1a9a16099e1b63a98e42e35f@sha256:4b66e90fc240178c318f63a06100602493a494f3e9a2d2c8ff25ba1c15073c40
   pullPolicy: IfNotPresent
 
 ports:
