@@ -6,7 +6,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skyprofiles
-  tag: 0eee98c32b5c9668664d442151804bf4af8a44e2@sha256:b9a003b5da87e9ad1ae0ef1f5852570b8417c6e0dbfd0e43136adef9eab207a4
+  tag: d8ee432738a296603b0dab954c67f0c6ec0ed2f6@sha256:509cdd3d0b10b0d0cb63966364a68502618dc7b43bd8aef0df0102924ae6fdc4
   pullPolicy: IfNotPresent
 
 ports:
