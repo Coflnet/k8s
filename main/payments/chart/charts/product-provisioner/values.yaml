@@ -1,6 +1,6 @@
 image:
   repository: muehlhansfl/productprovisioner
-  tag: 159cde61f658fc0085255828020f625bbadf9321@sha256:ceaa645a274454200c24302ffba5be457d8fbc121de1ee52be42ce6962b1c2a3
+  tag: fcb4371f575321b2be5cfce28ff5484a244c802a@sha256:c0565c4f8f7afe1b8c204ec1b14724b3f162ff93395e777f0780053deee90283
 
 payments:
   - name: sky-payments
