@@ -745,6 +745,8 @@ sky-commands:
       labelSelector:
         matchLabels:
           app: sky-commands
+      # Count each release alone, or the old pods can force the new one onto a full node.
+      matchLabelKeys: [rollouts-pod-template-hash]
   serviceMonitor:
     enabled: true
   envVars: []
