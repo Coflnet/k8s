@@ -23,7 +23,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skysniper
-  tag: 06b4ec078c75dcf381f561492aacbc49c202c3be@sha256:a622499374ee6d50875275e52ebe0261d27f2ccc3c752c7ace57bb0b7dd366d5
+  tag: 73db2f656ac349e4d22d79842b8ebce386cfa54d@sha256:9ec368d0234a8f1c8c943a13c3eca12ff5a5355c93a3a83cf2dce12f1d6f1db4
   pullPolicy: IfNotPresent
 
 ports:
