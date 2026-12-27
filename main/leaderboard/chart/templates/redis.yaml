@@ -27,7 +27,7 @@ spec:
       {{- end }}
       containers:
       - name: redis
-        image: valkey/valkey:7.2@sha256:cbfcb3772ceb0f87ba2bfb2948a3339659696538e9456c0da23edc99fdefb70a
+        image: valkey/valkey:7.2@sha256:fd26a2686a580141c4573552866917d901a8e7c33c85feab017e38ed705acf16
         securityContext:
           allowPrivilegeEscalation: false
           privileged: false
