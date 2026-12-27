@@ -7,13 +7,11 @@ global:
     - sky-api-redis
     - sky-commands-redis
     - sky-profiles-redis
-    - sky-proxy-redis
     listenersEnabled: true
     listenerServices:
     - sky-api-redis
     - sky-commands-redis
     - sky-profiles-redis
-    - sky-proxy-redis
     externalReloaderServices: []
     clusterIdentity: talos-eu
     # At 100m a reloader health check can exceed its 5 s timeout on a slower node
@@ -23,4 +21,3 @@ global:
       sky-bfcs-redis-shared: 500m
       sky-commands-redis: 500m
       sky-profiles-redis: 500m
-      sky-proxy-redis: 500m
