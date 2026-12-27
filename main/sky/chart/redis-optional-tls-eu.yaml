@@ -1,13 +1,8 @@
 global:
+  # Only sky-bfcs-redis-shared serves TLS. Every other Redis stays plain inside the
+  # cluster, where WireGuard already encrypts the traffic between nodes.
   redisOptionalTls:
-    enabled: true
-    issuerName: redis-shared-root
     trustBundleConfigMap: redis-shared-root-trust
-    services: []
-    listenersEnabled: true
-    listenerServices: []
-    externalReloaderServices: []
-    clusterIdentity: talos-eu
     # At 100m a reloader health check can exceed its 5 s timeout on a slower node
     # (ane-redis outage, 2026-11-30). Changing a value restarts that Redis.
     reloaderCpuLimits:

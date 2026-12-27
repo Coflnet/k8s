@@ -35,7 +35,6 @@ class RedisCacheOnlyTest(unittest.TestCase):
                 self.assertNotIn('initContainers', pod)
                 self.assertEqual(redis['args'][:6],
                                  ['--save', '', '--appendonly', 'no', '--protected-mode', 'no'])
-                self.assertIn('--tls-port', redis['args'])
                 self.assertEqual(redis['readinessProbe']['tcpSocket'], {'port': 6379})
                 self.assertNotIn('exec', redis['readinessProbe'])
 
