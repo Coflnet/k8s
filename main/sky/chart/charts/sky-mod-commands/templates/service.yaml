@@ -8,12 +8,12 @@ metadata:
     app: {{ . }}
 spec:
   {{- if eq . $.Chart.Name }}
-  # Only the root service keeps a static selector. The canary/stable services are
-  # managed by Argo Rollouts (it owns .spec.selector and injects the
-  # rollouts-pod-template-hash), so they omit it to avoid Fleet server-side apply
-  # conflicts with the rollouts-controller.
+  # Only the root service has a static selector. Argo Rollouts sets those of the
+  # canary/stable services, so a deployment keeps their current value.
   selector:
     app: {{ $.Chart.Name }}
+  {{- else }}
+  {{- include "coflnet.rolloutServiceSelector" (dict "namespace" $.Release.Namespace "name" .) | nindent 2 }}
   {{- end }}
   ports:
     {{ toYaml $.Values.serivcePorts | nindent 4 }}
