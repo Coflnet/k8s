@@ -2,7 +2,7 @@ enabled: true
 nodeSelector: {}
 image:
   repository: muehlhansfl/skyproxy
-  tag: 66ef29654a7fe02749f028607969bd85a6efc67d@sha256:8209e52987b2473cce26c3c9c7d9facc2bf44163d9882d9eed4165b7f31dbb67
+  tag: 9b880c010ad245a397925f1cfca96200160c03d3@sha256:02d86a634a522cd6e74b963282ef5eb1a8d4c40d382866ae91d6598eb8fecba7
   pullPolicy: IfNotPresent
 
 ports:
