@@ -9,7 +9,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skysettings
-  tag: 8e71d4c3c8d1971ab95ebd55c36ad9e524e871c7@sha256:cc767b89649794c6a0fb682d71c5a4134e81832d733f23bfc7c2658ef51eb3a6
+  tag: add9b523de0ff106f182d7aa2606c35a2959d1ce@sha256:5f8675c57efbda8eafbe6a583c78ac843964f71589cfe1d93665b91a540762a2
   pullPolicy: IfNotPresent
 
 ports:
