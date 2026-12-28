@@ -1,0 +1,26 @@
+{{- if .Values.enabled }}
+{{- /* The pod of the service, so image, certificates and OpenBao settings stay the same */}}
+{{- $template := (include (print .Template.BasePath "/deployment.yaml") . | fromYaml).spec.template }}
+{{- /* Own label: the Service and its ServiceMonitor must not select this pod */}}
+{{- $_ := set $template.metadata.labels "app" "sky-profiles-history" }}
+{{- $_ := set $template.spec "restartPolicy" "Never" }}
+{{- $container := omit (first $template.spec.containers) "ports" "readinessProbe" }}
+{{- $_ := set $container "args" (list "move-history") }}
+{{- $_ := set $container "resources" .Values.historyResources }}
+{{- $_ := set $template.spec "containers" (list $container) }}
+# Moves old profile versions into compressed blocks. Suspended: start it by hand with
+# kubectl -n sky create job --from=cronjob/sky-profiles-history NAME
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sky-profiles-history
+spec:
+  schedule: "0 3 * * 1"
+  suspend: true
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        {{- toYaml $template | nindent 8 }}
+{{- end }}
