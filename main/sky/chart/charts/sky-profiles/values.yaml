@@ -21,6 +21,15 @@ resources:
     cpu: 500m
     memory: 512Mi
 
+# One quarter of a member is held in memory, measured peak 2.2 GB
+historyResources:
+  requests:
+    cpu: 100m
+    memory: 1Gi
+  limits:
+    cpu: "1"
+    memory: 4Gi
+
 serivcePorts:
   - name: api
     port: 8000
