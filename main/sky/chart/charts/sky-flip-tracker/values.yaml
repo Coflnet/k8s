@@ -15,7 +15,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skyfliptracker
-  tag: b8e69ac1b6b29bdd76efd6b95a372a2a355944e0@sha256:e7ef349f7704dc79233a41db419fa2929e3f26fb1bfe7fd0465ba5598a66a54b
+  tag: 649ac952e03faa6b72b31145c3962fd04b79c3ba@sha256:876ea7cc70a2e5bbaba62c5e680c4fa115f510b336d02ed854ae793c1410fe04
   pullPolicy: IfNotPresent
 
 ports:
