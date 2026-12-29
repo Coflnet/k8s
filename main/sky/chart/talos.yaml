@@ -1218,6 +1218,8 @@ sky-sniper:
     enabled: true
   nodeSelector: {}
   resources:
+    requests:
+      cpu: 500m # start peak is 640m, normal load 200m
     limits:
       memory: 6Gi
   master:
