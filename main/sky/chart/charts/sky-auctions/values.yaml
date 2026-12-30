@@ -4,7 +4,7 @@ replicaCount: 1
 strategy: RollingUpdate
 image:
   repository: muehlhansfl/skyauctions
-  tag: d57a75c2c65c756e42738e7cf20c974d24821ed9@sha256:03a377d6c8baa3979548537caf165cb163da19eac45d8e7d42ae8adf60f63f31
+  tag: 16aa149dec192dcc125c6fbd3c17f654eff78a19@sha256:58632fb86381c7b7ac9ca7f78007be4b21592f016184175dba53214589f10fe8
   pullPolicy: IfNotPresent
 
 ports:
