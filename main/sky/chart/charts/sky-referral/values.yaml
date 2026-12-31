@@ -6,7 +6,7 @@ strategy: RollingUpdate
 
 image:
   repository: muehlhansfl/skyreferral
-  tag: d4a018d7931237aa1857e981d8042eb1b84e5243@sha256:e35c003b88e262248c18adb1a8f6f7cef2d00438c8849da0accfd173a41117f0
+  tag: b3d6c1133160d1c776c6d818004acc825eae048b@sha256:1efdff74723dbc7ba61a25c1de4027c7fc02899a4649d500f728c24006160438
   pullPolicy: IfNotPresent
 
 ports:
